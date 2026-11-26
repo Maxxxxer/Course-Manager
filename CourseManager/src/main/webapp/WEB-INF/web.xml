@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd"
+         version="4.0">
+
+    <display-name>Course Scheduling Helper</display-name>
+    <!-- Registers the application-wide context listener to build shared services (catalog, saved schedules, Gson). -->
+
+    <listener>
+        <listener-class>com.csh.listener.AppContextListener</listener-class>
+    </listener>
+
+    <servlet>
+        <servlet-name>CourseServlet</servlet-name>
+        <servlet-class>com.csh.servlet.CourseServlet</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>CourseServlet</servlet-name>
+        <url-pattern>/courses</url-pattern>
+    </servlet-mapping>
+
+    <!-- Generates schedules from selected courses + constraints. -->
+    <servlet>
+        <servlet-name>ScheduleGenerationServlet</servlet-name>
+        <servlet-class>com.csh.servlet.ScheduleGenerationServlet</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ScheduleGenerationServlet</servlet-name>
+        <url-pattern>/schedules/generate</url-pattern>
+    </servlet-mapping>
+
+    <!-- Exports a saved schedule as text (GET /schedules/export?id=...). -->
+    <servlet>
+        <servlet-name>ScheduleExportServlet</servlet-name>
+        <servlet-class>com.csh.servlet.ScheduleExportServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ScheduleExportServlet</servlet-name>
+        <url-pattern>/schedules/export</url-pattern>
+    </servlet-mapping>
+
+    <!-- CRUD for saved schedules; backing store path provided via context-param. -->
+    <servlet>
+        <servlet-name>SavedScheduleServlet</servlet-name>
+        <servlet-class>com.csh.servlet.SavedScheduleServlet</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    <context-param>
+        <param-name>courseCatalogFile</param-name>
+        <param-value>/data/courses.csv</param-value>
+    </context-param>
+    <context-param>
+        <param-name>savedScheduleFile</param-name>
+        <param-value>/data/schedules.csv</param-value>
+    </context-param>
+    <servlet-mapping>
+        <servlet-name>SavedScheduleServlet</servlet-name>
+        <url-pattern>/schedules</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>SavedScheduleServlet</servlet-name>
+        <url-pattern>/schedules/*</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>SavedScheduleServlet</servlet-name>
+        <url-pattern>/schedules/save</url-pattern>
+    </servlet-mapping>
+</web-app>

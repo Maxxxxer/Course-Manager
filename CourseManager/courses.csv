@@ -1,0 +1,20 @@
+courseCode,courseName,instructor,sectionId,days,start,end,isFull
+CPSC110,Introduction to Programming,Dr. Lang,CPSC110-A,MONDAY|WEDNESDAY,09:00,10:30,false
+CPSC110,Introduction to Programming,Dr. Lang,CPSC110-B,TUESDAY|THURSDAY,09:00,10:15,false
+CPSC110,Introduction to Programming,Dr. Lang,CPSC110-C,WEDNESDAY,10:00,11:30,false
+CPSC210,Software Construction,Prof. Chen,CPSC210-A,THURSDAY,13:00,14:30,false
+CPSC210,Software Construction,Prof. Chen,CPSC210-B,MONDAY,11:00,12:30,false
+CPSC210,Software Construction,Prof. Chen,CPSC210-C,MONDAY|WEDNESDAY,10:15,11:45,false
+CPSC210,Software Construction,Prof. Chen,CPSC210-E,THURSDAY,08:00,09:30,false
+CPSC210,Software Construction,Prof. Chen,CPSC210-LAB1,WEDNESDAY,12:00,14:00,false
+STAT200,Intro Statistics,Dr. Patel,STAT200-A,TUESDAY,10:00,11:30,false
+STAT200,Intro Statistics,Dr. Patel,STAT200-B,MONDAY|WEDNESDAY,14:00,15:30,false
+STAT200,Intro Statistics,Dr. Patel,STAT200-C,FRIDAY,10:00,11:30,false
+ENGL101,Academic Writing,Ms. Lee,ENGL101-A,TUESDAY,16:00,17:00,false
+ENGL101,Academic Writing,Ms. Lee,ENGL101-B,TUESDAY,13:00,14:00,false
+ENGL101,Academic Writing,Ms. Lee,ENGL101-C,WEDNESDAY,09:30,10:45,false
+MATH100,Calculus I,Dr. Green,MATH100-A,TUESDAY,10:00,11:00,false
+MATH100,Calculus I,Dr. Green,MATH100-B,TUESDAY,15:00,16:30,false
+MATH100,Calculus I,Dr. Green,MATH100-E,WEDNESDAY,18:00,20:00,false
+PHYS130,General Physics I,Dr. Novak,PHYS130-A,TUESDAY,11:00,12:30,false
+HIST201,World History,Dr. Carter,HIST201-A,WEDNESDAY,13:30,15:00,false

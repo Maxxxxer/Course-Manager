@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Course Scheduling Helper</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Course Scheduling Helper</p>
+        <h1>Plan, check constraints, and save the best fit.</h1>
+        <p class="lede">Browse courses, mark sections you cannot take, set preferences, and generate valid schedules with one click.</p>
+      </div>
+      <div class="hero-actions">
+        <button id="refreshCoursesBtn" class="ghost">Refresh Courses</button>
+      </div>
+    </header>
+
+    <div id="statusBar" class="status-bar" role="status">Ready.</div>
+
+    <main class="content">
+      <div class="columns">
+        <section class="panel" id="catalogPanel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Home Screen</p>
+              <h2>Course List</h2>
+            </div>
+            <div class="filter">
+              <input id="courseFilter" type="search" placeholder="Filter by code, name, or instructor">
+            </div>
+          </div>
+          <div id="courseList" class="course-list"></div>
+        </section>
+
+        <section class="panel" id="selectionPanel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Course Selection</p>
+              <h2>My Courses & Preferences</h2>
+            </div>
+          </div>
+          <div class="selected-courses">
+            <div class="selected-header">
+              <span>Added courses</span>
+              <button id="clearSelectionsBtn" class="ghost small">Clear</button>
+            </div>
+            <div id="selectedCourses" class="pill-list"></div>
+          </div>
+
+          <div class="constraints">
+            <h3>Constraints</h3>
+            <div class="constraint-grid">
+              <label>
+                <span>Earliest start</span>
+                <input id="earliestStart" type="time">
+              </label>
+              <label>
+                <span>Max daily hours</span>
+                <div class="inline">
+                  <input id="maxDailyHours" type="number" min="0" max="12" placeholder="6">
+                  <span class="muted">hours</span>
+                </div>
+              </label>
+              <label>
+                <span>Max daily minutes</span>
+                <div class="inline">
+                  <input id="maxDailyMinutes" type="number" min="0" max="59" placeholder="0">
+                  <span class="muted">mins</span>
+                </div>
+              </label>
+              <label class="checkbox">
+                <input id="avoidConsecutive" type="checkbox">
+                <span>Avoid consecutive classes</span>
+              </label>
+              <label class="checkbox">
+                <input id="avoidLongBreaks" type="checkbox">
+                <span>Avoid long breaks</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button id="generateBtn" class="primary">Generate Schedules</button>
+            <div id="issuesArea" class="issues" aria-live="polite"></div>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel hidden" id="resultsPanel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Schedule Generation</p>
+            <h2>Results</h2>
+            <div id="resultsMeta" class="muted"></div>
+          </div>
+          <div class="results-actions">
+            <button id="prevScheduleBtn" class="ghost small">Previous</button>
+            <button id="nextScheduleBtn" class="ghost small">Next</button>
+            <button id="backToEditBtn" class="ghost small">Back to Edit Courses</button>
+            <button id="saveScheduleBtn" class="primary small">Save This Schedule</button>
+          </div>
+        </div>
+        <div id="resultsContent">
+          <div id="timetable" class="timetable"></div>
+          <div id="scheduleDetails" class="schedule-details"></div>
+        </div>
+      </section>
+
+      <section class="panel" id="savedPanel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Saved Schedules</p>
+            <h2>Stored Plans</h2>
+          </div>
+          <button id="refreshSavedBtn" class="ghost small">Refresh</button>
+        </div>
+        <div id="savedList" class="saved-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/axios.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
