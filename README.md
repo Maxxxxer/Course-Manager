@@ -198,4 +198,3 @@ The existing [release notes](release.md) report an `AppContextListenerTest` fail
 - [Architecture notes](Architecture.md)
 - [Project plan](Plan.pdf)
 - [Release notes and contributor details](release.md)
-- [AI use disclosure](ai_use_disclosure.pdf)
